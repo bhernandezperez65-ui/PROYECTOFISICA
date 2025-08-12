@@ -1,0 +1,385 @@
+/* Establezco valores por defecto para todos los elementos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos generales del body, fondo oscuro y diseño centrado */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d1117 50%, #000000 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Sección del título principal centrado */
+.titulo-principal {
+  text-align: center;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.titulo-principal h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  padding: 20px 0;
+}
+
+/* Contenedor que junta la calculadora y la gráfica */
+.contenedor-principal {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* ------------------------------
+   CALCULADORA
+------------------------------ */
+
+/* Ajusto el tamaño de la sección de la calculadora */
+.calculadora-container {
+  flex: 1;
+  max-width: 500px;
+}
+
+/* Estilos de fondo y bordes para la calculadora */
+.calculadora {
+  background: linear-gradient(145deg, #ffffff, #f8f9ff);
+  border-radius: 25px;
+  box-shadow: 
+    0 25px 50px rgba(44, 62, 80, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ------------------------------
+   PANTALLA DE INGRESO DE DATOS
+------------------------------ */
+
+/* Fondo de la pantalla donde se ingresan los vectores */
+.pantalla {
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  color: #2c3e50;
+  padding: 25px;
+  min-height: 200px;
+  position: relative;
+}
+
+.pantalla-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.titulo-pantalla {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.9;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Inputs para introducir los valores de los vectores */
+.pantalla-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Caja para cada input de vector */
+.vector-input {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 10px;
+}
+
+/* Etiqueta para los vectores */
+.vector-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2c3e50;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Input de coordenadas estilo inline */
+.coordenadas {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+
+/* Input individual para coordenadas */
+.coord-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2c3e50;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.coord-input:focus {
+  outline: none;
+  background: white;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(168, 237, 234, 0.3);
+  transform: translateY(-1px);
+}
+
+.coord-input::placeholder {
+  color: #95a5a6;
+  font-weight: 400;
+  font-size: 11px;
+}
+
+/* El separador entre coordenadas (coma) */
+.separador {
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+/* ------------------------------
+   RESULTADOS EN LA PANTALLA
+------------------------------ */
+
+.resultados-pantalla {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  min-height: 80px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #2c3e50;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  justify-content: space-around;
+  align-items: stretch;
+}
+
+/* Cada resultado mostrado (módulo, ángulo, etc.) */
+.resultado-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.resultado-label {
+  font-weight: 600;
+  color: #e74c3c;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.resultado-valor {
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+/* ------------------------------
+   TECLADO NUMÉRICO
+------------------------------ */
+
+.teclado {
+  background: linear-gradient(145deg, #f8f9ff, #e8f4fd);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Agrupo botones en filas */
+.fila-teclas {
+  display: flex;
+  gap: 12px;
+}
+
+/* Botones genéricos */
+.tecla {
+  flex: 1;
+  height: 60px;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 8px rgba(44, 62, 80, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Efecto de brillo al pasar el mouse */
+.tecla::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.tecla:hover::before {
+  left: 100%;
+}
+
+/* Estilo para diferentes tipos de teclas */
+.tecla.numero {
+  background: linear-gradient(145deg, #ffffff, #f8f9ff);
+  color: #2c3e50;
+}
+
+.tecla.funcion {
+  background: linear-gradient(145deg, #ffb6c1, #ffc0cb);
+  color: white;
+}
+
+.tecla.calcular {
+  background: linear-gradient(145deg, #98d8c8, #7fb3d3);
+  color: white;
+}
+
+.tecla.navegacion {
+  background: linear-gradient(145deg, #a8edea, #fed6e3);
+  color: #2c3e50;
+}
+
+/* Variación para flechas más pequeñas */
+.tecla.flecha-pequena {
+  flex: 0.5;
+  height: 50px;
+  font-size: 14px;
+  min-width: 40px;
+}
+
+/* Estilos específicos para la cuarta fila del teclado */
+.fila-teclas:last-child .tecla {
+  flex: 1 !important;
+  min-width: 0;
+}
+
+/* Animación al presionar */
+.tecla:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 4px rgba(44, 62, 80, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ------------------------------
+   GRÁFICA DE VECTORES
+------------------------------ */
+
+.grafica-container {
+  flex: 1;
+  max-width: 500px;
+  background: linear-gradient(145deg, #ffffff, #f8f9ff);
+  border-radius: 25px;
+  box-shadow: 
+    0 25px 50px rgba(44, 62, 80, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Cabecera de la gráfica */
+.grafica-header {
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  color: #2c3e50;
+  padding: 20px;
+  text-align: center;
+}
+
+.grafica-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Resultados numéricos debajo de la gráfica */
+.resultados-grafica {
+  background: linear-gradient(145deg, #f8f9ff, #e8f4fd);
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 154, 158, 0.2);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #2c3e50;
+}
+
+.resultados-grafica p {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  gap: 15px;
+}
+
+.resultados-grafica strong {
+  color: #e74c3c;
+  font-weight: 600;
+  min-width: 120px;
+}
+
+/* Pequeñas explicaciones debajo de los resultados */
+.resultados-grafica .explicacion {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-style: italic;
+  margin-top: 2px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 2px solid #a8edea;
+}
+
+/* Estilos del canvas para la gráfica */
+#vectorChart {
+  margin-top: 30px;
+  width: 100% !important;
+  height: auto !important;
+  background-color: #fff;
+  border: 1px solid #fed6e3;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(255, 154, 158, 0.1);
+}
