@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Vectores 2D</title>
+
+  <!-- Enlace al archivo de estilos CSS externo -->
+  <link rel="stylesheet" href="calculadora.css" />
+
+  <!-- Librería de Chart.js para poder graficar los vectores -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Encabezado principal de la página -->
+  <div class="titulo-principal">
+    <h1>🧮 Calculadora de Vectores 2D</h1>
+  </div>
+  
+  <!-- Contenedor principal que divide la calculadora y la gráfica -->
+  <div class="contenedor-principal">
+
+    <!-- Contenedor de la calculadora -->
+    <div class="calculadora-container">
+      <div class="calculadora">
+
+        <!-- Parte superior de la calculadora: entrada de vectores y resultados -->
+        <div class="pantalla">
+          <div class="pantalla-contenido">
+
+            <!-- Entrada de coordenadas para el Vector A -->
+            <div class="vector-input">
+              <label class="vector-label">Vector A</label>
+              <div class="coordenadas">
+                <input type="number" id="a_x" placeholder="Ax" required class="coord-input" />
+                <span class="separador">,</span>
+                <input type="number" id="a_y" placeholder="Ay" required class="coord-input" />
+              </div>
+            </div>
+
+            <!-- Entrada de coordenadas para el Vector B -->
+            <div class="vector-input">
+              <label class="vector-label">Vector B</label>
+              <div class="coordenadas">
+                <input type="number" id="b_x" placeholder="Bx" required class="coord-input" />
+                <span class="separador">,</span>
+                <input type="number" id="b_y" placeholder="By" required class="coord-input" />
+              </div>
+            </div>
+
+            <!-- Aquí se muestran los resultados de los cálculos -->
+            <div id="resultados" class="resultados-pantalla"></div>
+
+          </div>
+        </div>
+        
+        <!-- Teclado personalizado para ingresar los datos -->
+        <div class="teclado">
+          <!-- Primera fila del teclado -->
+          <div class="fila-teclas">
+            <button class="tecla numero" onclick="insertarNumero('7')">7</button>
+            <button class="tecla numero" onclick="insertarNumero('8')">8</button>
+            <button class="tecla numero" onclick="insertarNumero('9')">9</button>
+            <button class="tecla funcion" onclick="limpiarPantalla()">C</button>
+          </div>
+
+          <!-- Segunda fila del teclado -->
+          <div class="fila-teclas">
+            <button class="tecla numero" onclick="insertarNumero('4')">4</button>
+            <button class="tecla numero" onclick="insertarNumero('5')">5</button>
+            <button class="tecla numero" onclick="insertarNumero('6')">6</button>
+            <button class="tecla funcion" onclick="cambiarSigno()">±</button>
+          </div>
+
+          <!-- Tercera fila del teclado -->
+          <div class="fila-teclas">
+            <button class="tecla numero" onclick="insertarNumero('1')">1</button>
+            <button class="tecla numero" onclick="insertarNumero('2')">2</button>
+            <button class="tecla numero" onclick="insertarNumero('3')">3</button>
+            <button class="tecla funcion" onclick="limpiarCampo()">⌫</button>
+          </div>
+
+          <!-- Cuarta fila del teclado -->
+          <div class="fila-teclas">
+            <button class="tecla numero" onclick="insertarNumero('0')">0</button>
+            <button class="tecla navegacion flecha-pequena" onclick="navegarCampoIzquierda()">←</button>
+            <button class="tecla navegacion flecha-pequena" onclick="navegarCampo()">→</button>
+            <button class="tecla calcular" onclick="calcular()">=</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contenedor para mostrar la gráfica de los vectores -->
+    <div class="grafica-container">
+      <div class="grafica-header">
+        <h3>📊 Visualización de Vectores</h3>
+      </div>
+
+      <!-- Aquí se mostrarán los resultados en forma gráfica -->
+      <div id="resultados-grafica" class="resultados-grafica"></div>
+
+      <!-- Lienzo (canvas) donde se dibujarán los vectores usando Chart.js -->
+      <canvas id="vectorChart" width="400" height="400"></canvas>
+    </div>
+  </div>
+
+  <!-- Script JavaScript que maneja toda la lógica de la calculadora -->
+  <script src="calculadora.js"></script>
+</body>
+</html>
